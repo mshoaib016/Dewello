@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Our Team - Dwello</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- External CSS Files (Ye pehle se aapke paas hain) -->
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- ======================================================= -->
+    <!--  LUXURY & MODERN CSS FOR "OUR TEAM" PAGE (COMBINED)     -->
+    <!-- ======================================================= -->
+    <style>
+      /* Team Section General Style */
+      .dw-pro-team-section {
+        padding: 80px 5%;
+        background-color: #fdf6ef; /* Light, warm background */
+      }
+
+      /* Main Title of the section */
+      .dw-pro-team-section .main-title {
+        text-align: center;
+        font-size: 2.8rem;
+        color: #2d1a12;
+        margin-bottom: 50px;
+        font-weight: 800;
+      }
+
+      /* Grid Layout for Team Cards */
+      .dw-pro-team-grid {
+        display: grid;
+        /* Creates 3 columns on desktop, 2 on tablet, 1 on mobile */
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 35px; /* Space between cards */
+      }
+
+      /* Individual Team Member Card */
+      .dw-pro-team-card {
+        background-color: #fff;
+        border-radius: 24px; /* Softer, modern corners */
+        box-shadow: 0 10px 30px rgba(45, 26, 18, 0.07);
+        overflow: hidden; /* Ensures image corners are rounded */
+        text-align: center;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      /* Hover Effect for the Card */
+      .dw-pro-team-card:hover {
+        transform: translateY(-12px); /* Lifts the card up */
+        box-shadow: 0 20px 40px rgba(45, 26, 18, 0.12);
+      }
+
+      /* Image Container inside the card */
+      .dw-pro-team-img-container {
+        width: 100%;
+        height: 380px; /* Fixed height for all images */
+        overflow: hidden;
+      }
+
+      .dw-pro-team-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Ensures image covers the area without distortion */
+        object-position: top; /* Focuses on the top part of the image (headshot) */
+      }
+
+      /* Information part of the card (name, title) */
+      .dw-pro-team-info {
+        padding: 25px;
+      }
+
+      .dw-pro-team-info h3 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #2d1a12;
+        margin: 0 0 8px 0;
+      }
+
+      .dw-pro-team-info p {
+        font-size: 1rem;
+        color: #7c6c64; /* A softer, brown-grey color */
+        margin: 0 0 20px 0;
+      }
+
+      /* Social Media Links */
+      .dw-pro-team-socials a {
+        color: #daccc1; /* Light, elegant icon color */
+        margin: 0 12px;
+        font-size: 1.2rem;
+        transition: color 0.3s ease;
+      }
+
+      /* Social Links Hover Effect */
+      .dw-pro-team-socials a:hover {
+        color: #2d1a12; /* Darker color on hover */
+      }
+    </style>
+    <!-- ================== CSS END ================== -->
+  </head>
+  <body>
+    <!-- Header yahan automatically load ho jayega -->
+    <div id="header-placeholder"></div>
+
+    <!-- ===== NAYA LUXURY TEAM SECTION ===== -->
+    <section class="dw-pro-team-section">
+      <div class="container">
+        <h2 class="main-title">The Experts Behind Your Dream Home</h2>
+        <div class="dw-pro-team-grid">
+          <!-- Team Member 1 -->
+          <div class="dw-pro-team-card">
+            <div class="dw-pro-team-img-container">
+              <img
+                src="https://images.pexels.com/photos/937481/pexels-photo-937481.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                alt="Johnathan Doe"
+              />
+            </div>
+            <div class="dw-pro-team-info">
+              <h3>Johnathan Doe</h3>
+              <p>Founder & CEO</p>
+              <div class="dw-pro-team-socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team Member 2 -->
+          <div class="dw-pro-team-card">
+            <div class="dw-pro-team-img-container">
+              <img
+                src="https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                alt="Jane Smith"
+              />
+            </div>
+            <div class="dw-pro-team-info">
+              <h3>Jane Smith</h3>
+              <p>Lead Real Estate Agent</p>
+              <div class="dw-pro-team-socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Team Member 3 -->
+          <div class="dw-pro-team-card">
+            <div class="dw-pro-team-img-container">
+              <img
+                src="https://i.pinimg.com/736x/26/38/ae/2638ae70dfd9d29d3a5287440f91d5f5.jpg"
+                alt="Michael Johnson"
+              />
+            </div>
+            <div class="dw-pro-team-info">
+              <h3>Michael Johnson</h3>
+              <p>Head of Marketing</p>
+              <div class="dw-pro-team-socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== SECTION END ===== -->
+
+    <!-- Footer yahan automatically load ho jayega -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Script file (ismein koi change nahi karna) -->
+    <script src="script.js"></script>
+  </body>
+</html>

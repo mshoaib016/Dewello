@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services - Dewello</title>
+
+    <!-- Header/Footer CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Modern Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* --- VARIABLES --- */
+      :root {
+        --accent: #fdf6ef; /* Orange Accent */
+        --dark: #2d1a12; /* Dark Text */
+        --grey: #2d1a12; /* Grey Text */
+        --bg-page: #fdf6ef;
+        --card-bg: #2d1a12;
+        font-family: "Poppins", sans-serif;
+        font-family: "Poppins", sans-serif;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.06); /* Soft Shadow */
+      }
+
+      body {
+        background-color: var(--bg-page);
+        font-family: var(--font-body);
+        color: var(--grey);
+        margin: 0;
+      }
+
+      /* --- HERO SECTION (Image Wala Section) --- */
+      .modern-hero {
+        position: relative;
+        height: 55vh;
+        background: #1b1d21;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+        border-radius: 20px; /* Thoda golai di hai */
+
+        /* 🔥 Yahan Space add ki hai (Top Gap) 🔥 */
+        margin: 100px 5.8% 0 5.8%;
+      }
+
+      /* Background Image */
+      .modern-hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053&auto=format&fit=crop")
+          center/cover;
+        opacity: 0.5; /* Image thodi dark ki hai taake text parha jaye */
+        z-index: 0;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        padding: 0 20px;
+      }
+
+      .hero-badge {
+        background: #fdf6ef;
+        color: #2d1a12;
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: inline-block;
+        backdrop-filter: blur(5px);
+      }
+
+      .hero-content h1 {
+        font-family: var(--font-head);
+        font-size: 3.5rem;
+        color: #fdf6ef;
+        margin: 0 0 15px 0;
+      }
+
+      .hero-content p {
+        color: #e2e8f0;
+        font-size: 1.1rem;
+        margin-left: 150px;
+      }
+
+      /* --- SERVICES GRID --- */
+      .services-section {
+        padding: 110px 5.6% 60px 5.6%;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+        max-width: 1400px;
+        margin: 0 auto;
+        margin-top: -60px; /* Cards ko thoda upar image ke paas le gaya hoon */
+        position: relative;
+        z-index: 10;
+      }
+
+      /* --- CARDS DESIGN (Header Color Match) --- */
+      .service-card {
+        background-color: var(--card-bg); /* 🔥 Pure White (Header Color) */
+        padding: 40px 30px;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        text-align: left;
+        border-bottom: 3px solid #2d1a12;
+      }
+
+      .service-card i {
+        font-size: 48px;
+        color: #2d1a12;
+        margin-top: 15px;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        border-bottom-color: #2d1a12;
+      }
+
+      .icon-box {
+        width: 80px;
+        height: 80px;
+        background: #fff0ed;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        font-size: 24px;
+        color: var(--accent);
+        transition: 0.3s;
+      }
+
+      .service-card:hover .icon-box {
+        background: var(--accent);
+        color: #2d1a12;
+      }
+
+      .service-card h3 {
+        font-family: var(--font-head);
+        font-size: 1.5rem;
+        color: var(--dark);
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .service-card p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--grey);
+        margin-bottom: 20px;
+      }
+
+      .learn-btn {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 700;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+      }
+
+      .learn-btn:hover {
+        color: #2d1a12;
+        gap: 12px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .modern-hero {
+          margin: 20px 10px 0 10px;
+          height: 45vh;
+        }
+        .hero-content h1 {
+          font-size: 2.2rem;
+        }
+        .services-grid {
+          margin-top: 40px;
+        } /* Mobile pe overlap khatam */
+      }
+    </style>
+  </head>
+  <body>
+    <!-- =========================== -->
+    <!--  HEADER (Same as yours)     -->
+    <!-- =========================== -->
+    <header class="header">
+      <div class="menu-btn"><i class="fas fa-bars"></i></div>
+      <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: inherit"
+          >Dwello.</a
+        >
+      </div>
+      <nav class="nav">
+        <div class="close-btn"><i class="fas fa-times"></i></div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="agents.html">Agents</a>
+        <a href="services.html">Services</a>
+      </nav>
+      <div class="header-right">
+        <a href="#" class="search-btn"><i class="fas fa-search"></i> Search</a>
+      </div>
+    </header>
+
+    <!-- =========================== -->
+    <!--  MODERN SERVICES CONTENT    -->
+    <!-- =========================== -->
+
+    <!-- Hero Image Section (With Top Space) -->
+    <section class="modern-hero">
+      <div class="hero-content">
+        <span class="hero-badge">Premium Services</span>
+        <h1>Designed for Your Lifestyle</h1>
+        <p>
+          Exceptional real estate services tailored to meet your unique needs.
+        </p>
+      </div>
+    </section>
+
+    <!-- Services Cards (White Color) -->
+    <section class="services-section">
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card">
+          <div class="icon-box"><i class="fa-solid fa-swatchbook"></i></div>
+          <h3>Interior Design</h3>
+          <p>
+            We create interiors that are not just beautiful but also functional,
+            reflecting your personal style.
+          </p>
+          <a href="#" class="learn-btn"
+            >Read More <i class="fa-solid fa-arrow-right"></i
+          ></a>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card">
+          <div class="icon-box"><i class="fa-solid fa-city"></i></div>
+          <h3>Architecture</h3>
+          <p>
+            Modern architectural solutions that blend innovation with
+            sustainability for lasting value.
+          </p>
+          <a href="#" class="learn-btn"
+            >Read More <i class="fa-solid fa-arrow-right"></i
+          ></a>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card">
+          <div class="icon-box"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>Investment</h3>
+          <p>
+            Expert guidance on property investment to help you secure the best
+            deals in the market.
+          </p>
+          <a href="#" class="learn-btn"
+            >Read More <i class="fa-solid fa-arrow-right"></i
+          ></a>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card">
+          <div class="icon-box"><i class="fa-solid fa-hammer"></i></div>
+          <h3>Renovations</h3>
+          <p>
+            High-quality renovation services to upgrade your property and
+            increase its market value.
+          </p>
+          <a href="#" class="learn-btn"
+            >Read More <i class="fa-solid fa-arrow-right"></i
+          ></a>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card">
+          <div class="icon-box"><i class="fa-solid fa-file-signature"></i></div>
+          <h3>Legal Support</h3>
+          <p>
+            Complete legal assistance for property transfers, documentation, and
+            compliance.
+          </p>
+          <a href="#" class="learn-btn"
+            >Read More <i class="fa-solid fa-arrow-right"></i
+          ></a>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card">
+          <div class="icon-box"><i class="fa-solid fa-leaf"></i></div>
+          <h3>Landscaping</h3>
+          <p>
+            Beautiful landscape designs to enhance the outdoor appeal of your
+            residential or commercial space.
+          </p>
+          <a href="#" class="learn-btn"
+            >Read More <i class="fa-solid fa-arrow-right"></i
+          ></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== -->
+    <!--  FOOTER (Same as yours)     -->
+    <!-- =========================== -->
+    <footer class="dwello-footer-container">
+      <div class="dwello-footer-wrapper">
+        <div class="dwello-footer-brand">
+          <h2 class="dwello-footer-logo">
+            <i class="fa-solid fa-layer-group"></i> Dwello
+          </h2>
+          <p class="dwello-footer-tagline">
+            Bringing you closer to<br />your dream home, one<br />click at a
+            time.
+          </p>
+        </div>
+        <div class="dwello-footer-links">
+          <div class="dwello-footer-column">
+            <h3>About</h3>
+            <ul>
+              <li><a href="our-story.html">Our Story</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="our team.html">Our Team</a></li>
+              <li><a href="resources.html">Resources</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Support</h3>
+            <ul>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="help center.html">Help Center</a></li>
+              <li><a href="terms of service.html">Terms of Service</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Find Us</h3>
+            <ul>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="locations.html">Locations</a></li>
+              <li><a href="newsletter.html">Newsletter</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Our Social</h3>
+            <ul class="dwello-footer-social">
+              <li>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-x-twitter"></i> Twitter (x)</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

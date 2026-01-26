@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - Dewello</title>
+
+    <!-- Header/Footer CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Luxury Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* --- MODERN VARIABLES --- */
+      :root {
+        --brand-color: #2d1a12;
+        --dark-heading: #2d1a12;
+        --text-grey: #444;
+        --bg-soft: #ffffff;
+        --white: #fdf6ef;
+        --glass-border: rgba(255, 255, 255, 0.5);
+      }
+
+      body {
+        background-color: var(--bg-soft);
+        font-family: "Poppins", sans-serif;
+        color: var(--text-grey);
+        margin: 0;
+      }
+
+      /* --- CONTACT WRAPPER --- */
+      .contact-wrapper {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 100px 20px;
+      }
+
+      /* --- MAIN CARD (The big box) --- */
+      .contact-card {
+        display: flex;
+        width: 100%;
+        max-width: 1200px;
+        background: var(--white);
+        border-radius: 24px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        overflow: hidden; /* Image corners round karne ke liye */
+        min-height: 600px;
+      }
+
+      /* --- LEFT SIDE: FORM --- */
+      .form-section {
+        flex: 1; /* Takes 50-60% width */
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .section-head h2 {
+        font-family: "Poppins", sans-serif;
+        font-size: 2.8rem;
+        color: var(--dark-heading);
+        margin: 0 0 10px 0;
+        line-height: 1.1;
+      }
+
+      .section-head p {
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+      }
+
+      /* Stylish Inputs */
+      .input-group {
+        position: relative;
+        margin-bottom: 25px;
+      }
+
+      .input-field {
+        width: 100%;
+        padding: 15px 0;
+        font-size: 1rem;
+        color: var(--dark-heading);
+        border: none;
+        border-bottom: 2px solid #e2e8f0; /* Sirf neeche line */
+        outline: none;
+        background: transparent;
+        transition: 0.3s;
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* Label Animation */
+      .input-label {
+        position: absolute;
+        top: 15px;
+        left: 0;
+        color: #94a3b8;
+        pointer-events: none;
+        transition: 0.3s ease all;
+      }
+
+      .input-field:focus,
+      .input-field:valid {
+        border-bottom-color: var(--brand-color);
+      }
+
+      .input-field:focus ~ .input-label,
+      .input-field:valid ~ .input-label {
+        top: -10px;
+        font-size: 0.85rem;
+        color: var(--brand-color);
+        font-weight: 600;
+      }
+
+      .submit-btn {
+        background-color: var(--dark-heading);
+        color: var(--white);
+        padding: 18px 35px;
+        border: none;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+        width: fit-content;
+      }
+
+      .submit-btn:hover {
+        background-color: var(--brand-color);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(255, 90, 60, 0.2);
+      }
+
+      /* --- RIGHT SIDE: IMAGE --- */
+      .image-section {
+        flex: 0.8; /* Image thodi choti width legi form se */
+        position: relative;
+        overflow: hidden;
+      }
+
+      .image-section img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s ease;
+      }
+
+      .contact-card:hover .image-section img {
+        transform: scale(1.05); /* Subtle Zoom Effect */
+      }
+
+      /* Overlay Info Box inside Image */
+      .info-overlay {
+        position: absolute;
+        bottom: 40px;
+        left: 40px;
+        right: 40px;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .contact-detail {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        color: var(--dark-heading);
+        font-weight: 600;
+      }
+
+      .contact-detail:last-child {
+        margin-bottom: 0;
+      }
+
+      .icon-circle {
+        width: 40px;
+        height: 40px;
+        background: #fff;
+        color: var(--brand-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-size: 18px;
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 968px) {
+        .contact-card {
+          flex-direction: column-reverse; /* Mobile pe Image upar, form neeche */
+        }
+        .image-section {
+          height: 300px;
+          flex: none;
+        }
+        .form-section {
+          padding: 40px 20px;
+        }
+        .section-head h2 {
+          font-size: 2.2rem;
+        }
+        .info-overlay {
+          position: relative;
+          bottom: auto;
+          left: auto;
+          right: auto;
+          margin: -50px 20px 0 20px; /* Overlap effect mobile pe */
+          z-index: 2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER (Same as before) -->
+    <header class="header">
+      <div class="menu-btn"><i class="fas fa-bars"></i></div>
+      <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: inherit"
+          >Dwello.</a
+        >
+      </div>
+      <nav class="nav">
+        <div class="close-btn"><i class="fas fa-times"></i></div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="agents.html">Agents</a>
+        <a href="services.html">Services</a>
+      </nav>
+      <div class="header-right">
+        <a href="#" class="search-btn"><i class="fas fa-search"></i> Search</a>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <section class="contact-wrapper">
+      <div class="contact-card">
+        <!-- LEFT: FORM -->
+        <div class="form-section">
+          <div class="section-head">
+            <h2>Let's Talk.</h2>
+            <p>
+              Ready to start your journey? Fill out the form and our team will
+              be in touch shortly.
+            </p>
+          </div>
+
+          <form action="#">
+            <div class="input-group">
+              <input type="text" class="input-field" required />
+              <label class="input-label">Your Name</label>
+            </div>
+
+            <div class="input-group">
+              <input type="email" class="input-field" required />
+              <label class="input-label">Email Address</label>
+            </div>
+
+            <div class="input-group">
+              <input type="tel" class="input-field" required />
+              <label class="input-label">Phone Number</label>
+            </div>
+
+            <div class="input-group">
+              <input type="text" class="input-field" required />
+              <label class="input-label">Tell us about your needs</label>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              Send Request <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- RIGHT: IMAGE -->
+        <div class="image-section">
+          <!-- Direct Image Tag -->
+          <img
+            src="https://images.unsplash.com/photo-1758873271805-1ff103e28558?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Luxury Interior"
+          />
+
+          <!-- Info Box Floating on Image -->
+          <div class="info-overlay">
+            <div class="contact-detail">
+              <div class="icon-circle">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <span>88 Brooklyn Street, New York, USA</span>
+            </div>
+            <div class="contact-detail">
+              <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+              <span>hello@dwello.com</span>
+            </div>
+            <div class="contact-detail">
+              <div class="icon-circle"><i class="fas fa-phone"></i></div>
+              <span>+1 (555) 987-6543</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER (Same as before) -->
+    <footer class="dwello-footer-container">
+      <div class="dwello-footer-wrapper">
+        <div class="dwello-footer-brand">
+          <h2 class="dwello-footer-logo">
+            <i class="fa-solid fa-layer-group"></i> Dwello
+          </h2>
+          <p class="dwello-footer-tagline">
+            Bringing you closer to<br />your dream home, one<br />click at a
+            time.
+          </p>
+        </div>
+        <div class="dwello-footer-links">
+          <div class="dwello-footer-column">
+            <h3>About</h3>
+            <ul>
+              <li><a href="our-story.html">Our Story</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="our team.html">Our Team</a></li>
+              <li><a href="resources.html">Resources</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Support</h3>
+            <ul>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="help center.html">Help Center</a></li>
+              <li><a href="terms of service.html">Terms of Service</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Find Us</h3>
+            <ul>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="locations.html">Locations</a></li>
+              <li><a href="newsletter.html">Newsletter</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Our Social</h3>
+            <ul class="dwello-footer-social">
+              <li>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-x-twitter"></i> Twitter (x)</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

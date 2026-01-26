@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>About Us - Dwello</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- External CSS Files (Ye pehle se aapke paas hain) -->
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- ======================================================= -->
+    <!--  LUXURY & MODERN CSS FOR "ABOUT US" PAGE (COMBINED)     -->
+    <!-- ======================================================= -->
+    <style>
+      /* Main section styling */
+      .dw-pro-about-section {
+        padding: 80px 5%;
+      }
+
+      /* --- Mission Section (Two-column layout) --- */
+      .dw-pro-mission-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 60px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .dw-pro-mission-image img {
+        width: 100%;
+        border-radius: 24px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .dw-pro-mission-content h2 {
+        font-size: 2.5rem;
+        color: #2d1a12;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .dw-pro-mission-content p {
+        font-size: 1.1rem;
+        color: #4b3a30;
+        line-height: 1.8;
+      }
+
+      /* --- Core Values Section --- */
+      .dw-pro-values-section {
+        padding: 80px 5%;
+        background-color: #fdf6ef;
+      }
+
+      .dw-pro-values-section .section-title {
+        text-align: center;
+        font-size: 2.8rem;
+        color: #2d1a12;
+        margin-bottom: 50px;
+        font-weight: 800;
+      }
+
+      .dw-pro-values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .dw-pro-value-card {
+        background-color: #fff;
+        padding: 40px 30px;
+        border-radius: 24px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .dw-pro-value-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(45, 26, 18, 0.1);
+      }
+
+      .dw-pro-value-card i {
+        font-size: 2.5rem;
+        color: #fad2a6;
+        margin-bottom: 20px;
+      }
+
+      .dw-pro-value-card h3 {
+        font-size: 1.5rem;
+        color: #2d1a12;
+        margin-bottom: 10px;
+      }
+
+      .dw-pro-value-card p {
+        font-size: 1rem;
+        color: #7c6c64;
+        line-height: 1.6;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 992px) {
+        .dw-pro-mission-container {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+      }
+    </style>
+    <!-- ================== CSS END ================== -->
+  </head>
+  <body>
+    <!-- Header yahan automatically load ho jayega -->
+    <div id="header-placeholder"></div>
+
+    <!-- ===== NAYA LUXURY ABOUT US SECTION ===== -->
+    <section class="dw-pro-about-section">
+      <div class="dw-pro-mission-container">
+        <!-- Left Side: Image -->
+        <div class="dw-pro-mission-image">
+          <img
+            src="https://images.pexels.com/photos/1481105/pexels-photo-1481105.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+            alt="Modern building architecture"
+          />
+        </div>
+
+        <!-- Right Side: Content -->
+        <div class="dw-pro-mission-content">
+          <h2>Our Mission & Vision</h2>
+          <p>
+            At Dwello, our mission is to simplify the real estate experience
+            with a transparent, tech-driven, and client-focused approach. We aim
+            to empower you with the knowledge and guidance needed to make
+            informed decisions, whether you're buying, selling, or investing.
+          </p>
+          <p>
+            Our vision is to be the most trusted and respected real estate brand
+            in Pakistan, known for our integrity, innovation, and unwavering
+            commitment to client success.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dw-pro-values-section">
+      <h2 class="section-title">Our Core Values</h2>
+      <div class="dw-pro-values-grid">
+        <!-- Value 1: Integrity -->
+        <div class="dw-pro-value-card">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Integrity</h3>
+          <p>
+            We believe in honest and transparent communication. Your trust is
+            our most valuable asset.
+          </p>
+        </div>
+        <!-- Value 2: Client-First -->
+        <div class="dw-pro-value-card">
+          <i class="fas fa-users"></i>
+          <h3>Client-First</h3>
+          <p>
+            Your goals are our goals. We are dedicated to providing personalized
+            service and exceeding your expectations.
+          </p>
+        </div>
+        <!-- Value 3: Excellence -->
+        <div class="dw-pro-value-card">
+          <i class="fas fa-star"></i>
+          <h3>Excellence</h3>
+          <p>
+            We strive for the highest standards in everything we do, from
+            property listings to client support.
+          </p>
+        </div>
+        <!-- Value 4: Innovation -->
+        <div class="dw-pro-value-card">
+          <i class="fas fa-lightbulb"></i>
+          <h3>Innovation</h3>
+          <p>
+            We leverage the latest technology to make your real estate journey
+            seamless and efficient.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- ===== SECTION END ===== -->
+
+    <!-- Footer yahan automatically load ho jayega -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Script file (ismein koi change nahi karna) -->
+    <script src="script.js"></script>
+  </body>
+</html>

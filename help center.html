@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Help Center - Dewello</title>
+
+    <!-- Header/Footer CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* --- VARIABLES --- */
+      :root {
+        --brand: #2d1a12;
+        --dark: #1b1d21;
+        --text: #64748b;
+        --bg: #fdf6ef;
+        --white: #ffffff;
+        --card-hover: translateY(-5px);
+      }
+
+      body {
+        background-color: var(--bg);
+        font-family: "Poppins", sans-serif;
+        color: var(--text);
+        margin: 0;
+      }
+
+      /* --- HERO SEARCH SECTION --- */
+      .help-hero {
+        height: 50vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        margin-top: 120px; /* Header adjustment if fixed */
+        margin-bottom: -180px; /* Overlap effect */
+      }
+
+      /* Abstract Circle Background Decoration */
+      .help-hero::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -10%;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 700px;
+        padding: 0 20px;
+      }
+
+      .help-hero h1 {
+        font-family: "Poppins", sans-serif;
+        font-size: 3rem;
+        color: #2d1a12;
+        margin-bottom: 10px;
+      }
+
+      .help-hero p {
+        color: #555;
+        font-size: 1.1rem;
+      }
+
+      /* --- SEARCH BAR STYLING (UPDATED) --- */
+      .search-box {
+        position: relative;
+        width: 100%;
+      }
+
+      .search-input {
+        width: 100%;
+        /* Padding Left kam, Padding Right zyada taake icon ke liye jagah ho */
+        padding: 20px 55px 20px 25px;
+        border-radius: 50px;
+        border: none;
+        font-size: 1rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        outline: none;
+        font-family: "Poppins", sans-serif;
+        box-sizing: border-box; /* Important for padding calculation */
+      }
+
+      .search-icon {
+        position: absolute;
+        /* Right side positioning */
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--brand);
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+
+      /* --- CATEGORIES GRID --- */
+      .categories-section {
+        padding: 0 10% 80px 10%;
+      }
+
+      .section-title {
+        text-align: center;
+        font-family: "Poppins", sans-serif;
+        font-size: 2rem;
+        color: #2d1a12;
+        margin-bottom: 40px;
+      }
+
+      .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .cat-card {
+        background: linear-gradient(to bottom, #daccc1, #fad2a6);
+        padding: 40px 30px;
+        border-radius: 16px;
+        text-align: center;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+        border: 1px solid transparent;
+        text-decoration: none;
+        display: block;
+      }
+
+      .cat-card:hover {
+        transform: var(--card-hover);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        border: 2px solid #2d1a12;
+      }
+
+      .icon-box {
+        width: 70px;
+        height: 70px;
+        background: #fff;
+        color: var(--brand);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        margin: 0 auto 20px auto;
+        transition: 0.3s;
+      }
+
+      .cat-card:hover .icon-box {
+        background: var(--brand);
+        color: var(--white);
+      }
+
+      .cat-card h3 {
+        font-size: 1.3rem;
+        color: var(--dark);
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .cat-card p {
+        color: var(--text);
+        font-size: 0.95rem;
+        margin: 0;
+      }
+
+      /* --- CONTACT BANNER --- */
+      .contact-banner {
+        background: linear-gradient(to right, #fad2a6, #daccc1);
+        margin: 0 10% 80px 10%;
+        padding: 50px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      .contact-banner:hover {
+        border: 2px solid #2d1a12;
+      }
+
+      .banner-text h3 {
+        font-family: "Poppins", sans-serif;
+        font-size: 1.8rem;
+        margin: 0 0 10px 0;
+        color: #2d1a12;
+      }
+
+      .banner-btn {
+        background: #2d1a12;
+        color: var(--white);
+        padding: 15px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      .banner-btn:hover {
+        background: #22140d;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .help-hero h1 {
+          font-size: 2.2rem;
+        }
+        .contact-banner {
+          flex-direction: column;
+          text-align: center;
+          gap: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="menu-btn"><i class="fas fa-bars"></i></div>
+      <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: inherit"
+          >Dwello.</a
+        >
+      </div>
+      <nav class="nav">
+        <div class="close-btn"><i class="fas fa-times"></i></div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="agents.html">Agents</a>
+        <a href="services.html">Services</a>
+      </nav>
+      <div class="header-right">
+        <a href="#" class="search-btn"><i class="fas fa-search"></i> Search</a>
+      </div>
+    </header>
+
+    <!-- HERO SEARCH -->
+    <section class="help-hero">
+      <div class="hero-content">
+        <h1>How can we help you?</h1>
+        <!-- Updated Search Box -->
+        <div class="search-box">
+          <input
+            type="text"
+            class="search-input"
+            placeholder="How to buy a house..."
+          />
+          <!-- Icon moved to right via CSS -->
+          <i class="fas fa-search search-icon"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC CATEGORIES -->
+    <section class="categories-section">
+      <h2 class="section-title">Browse by Topic</h2>
+      <div class="categories-grid">
+        <!-- Box 1 -->
+        <a href="#" class="cat-card">
+          <div class="icon-box"><i class="fas fa-home"></i></div>
+          <h3>Buying a Home</h3>
+          <p>Guides on finding, funding, and closing on your new home.</p>
+        </a>
+        <!-- Box 2 -->
+        <a href="#" class="cat-card">
+          <div class="icon-box"><i class="fas fa-tag"></i></div>
+          <h3>Selling a Home</h3>
+          <p>Tips to list your property and get the best market value.</p>
+        </a>
+        <!-- Box 3 -->
+        <a href="#" class="cat-card">
+          <div class="icon-box"><i class="fas fa-user-circle"></i></div>
+          <h3>My Account</h3>
+          <p>Manage your profile, saved searches, and settings.</p>
+        </a>
+        <!-- Box 4 -->
+        <a href="#" class="cat-card">
+          <div class="icon-box"><i class="fas fa-file-contract"></i></div>
+          <h3>Legal & Finance</h3>
+          <p>Understanding contracts, mortgages, and legal fees.</p>
+        </a>
+        <!-- Box 5 -->
+        <a href="#" class="cat-card">
+          <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
+          <h3>Privacy & Security</h3>
+          <p>How we protect your data and ensure safe transactions.</p>
+        </a>
+        <!-- Box 6 -->
+        <a href="#" class="cat-card">
+          <div class="icon-box"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Mobile App</h3>
+          <p>Troubleshooting issues with our Android and iOS apps.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- STILL NEED HELP? -->
+    <div class="contact-banner">
+      <div class="banner-text">
+        <h3>Still can't find what you're looking for?</h3>
+        <p>Our support team is here to help you 24/7.</p>
+      </div>
+      <a href="contact.html" class="banner-btn">Contact Support</a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="dwello-footer-container">
+      <div class="dwello-footer-wrapper">
+        <div class="dwello-footer-brand">
+          <h2 class="dwello-footer-logo">
+            <i class="fa-solid fa-layer-group"></i> Dwello
+          </h2>
+          <p class="dwello-footer-tagline">
+            Bringing you closer to<br />your dream home, one<br />click at a
+            time.
+          </p>
+        </div>
+        <div class="dwello-footer-links">
+          <div class="dwello-footer-column">
+            <h3>About</h3>
+            <ul>
+              <li><a href="our-story.html">Our Story</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="our team.html">Our Team</a></li>
+              <li><a href="resources.html">Resources</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Support</h3>
+            <ul>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="help center.html">Help Center</a></li>
+              <li><a href="terms of service.html">Terms of Service</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Find Us</h3>
+            <ul>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="locations.html">Locations</a></li>
+              <li><a href="newsletter.html">Newsletter</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Our Social</h3>
+            <ul class="dwello-footer-social">
+              <li>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-x-twitter"></i> Twitter (x)</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Careers - Dewello</title>
+
+    <!-- Header/Footer CSS (Wahi same file) -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* --- PAGE VARIABLES (Theme Match) --- */
+      :root {
+        --accent: #ff5a3c; /* Brand Color */
+        --dark: #1b1d21; /* Headings */
+        --text: #64748b; /* Body Text */
+        --bg-light: #f8fafc; /* Page BG */
+        --white: #ffffff;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      body {
+        background-color: var(--bg-light);
+        font-family: "Poppins", sans-serif;
+        color: var(--text);
+        margin: 0;
+      }
+
+      /* --- HERO SECTION --- */
+      .careers-hero {
+        height: 50vh;
+        background:
+          linear-gradient(rgba(27, 29, 33, 0.6), rgba(27, 29, 33, 0.6)),
+          url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        /* Top space taake header ke sath na chipke */
+        margin: 100px 5.6% 0 5.6%;
+        border-radius: 20px;
+      }
+
+      .hero-content h1 {
+        font-family: "Poppins", sans-serif;
+        font-size: 3.5rem;
+        color: var(--white);
+        margin-bottom: 10px;
+      }
+
+      .hero-content p {
+        font-size: 1.2rem;
+        color: #e2e8f0;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* --- WHY JOIN US (Values) --- */
+      .values-section {
+        padding: 80px 10%;
+        text-align: center;
+      }
+
+      .section-title {
+        font-family: "Poppins", sans-serif;
+        font-size: 2.2rem;
+        color: #2d1a12;
+        margin-bottom: 50px;
+      }
+
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+      }
+
+      .value-box i {
+        font-size: 40px;
+        color: #2d1a12;
+        margin-bottom: 20px;
+      }
+
+      .value-box p {
+        color: #333;
+      }
+
+      .value-box h3 {
+        font-size: 1.2rem;
+        color: var(--dark);
+        margin-bottom: 10px;
+      }
+
+      /* --- JOB OPENINGS (Cards) --- */
+      .jobs-section {
+        padding: 0 10% 100px 10%;
+      }
+
+      .job-card {
+        background: linear-gradient(to bottom, #daccc1, #fad2a6);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        transition: transform 0.3s ease;
+        border-left: 4px solid transparent;
+      }
+
+      .job-card:hover {
+        transform: translateY(-5px);
+        border-left-color: #2d1a12;
+      }
+
+      .job-info h3 {
+        font-family: "Poppins", sans-serif;
+        font-size: 1.4rem;
+        color: #2d1a12;
+        margin: 0 0 8px 0;
+      }
+
+      .job-meta {
+        font-size: 0.9rem;
+        display: flex;
+        gap: 20px;
+        color: #333;
+      }
+
+      .job-meta span i {
+        color: #2d1a12;
+        margin-right: 5px;
+      }
+
+      .apply-btn {
+        background-color: #2d1a12;
+        color: #f8fafc;
+        border: 1px solid #2d1a12;
+        padding: 10px 25px;
+        border-radius: 30px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .apply-btn:hover {
+        background-color: #1b1d21;
+        color: var(--white);
+      }
+
+      /* Responsive Mobile */
+      @media (max-width: 768px) {
+        .careers-hero {
+          height: 40vh;
+          margin: 10px;
+        }
+        .careers-hero h1 {
+          font-size: 2.5rem;
+        }
+        .job-card {
+          flex-direction: column;
+          text-align: center;
+          gap: 20px;
+        }
+        .job-meta {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- =========================== -->
+    <!--  HEADER (Same as before)    -->
+    <!-- =========================== -->
+    <header class="header">
+      <div class="menu-btn"><i class="fas fa-bars"></i></div>
+      <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: inherit"
+          >Dwello.</a
+        >
+      </div>
+      <nav class="nav">
+        <div class="close-btn"><i class="fas fa-times"></i></div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="agents.html">Agents</a>
+        <a href="services.html">Services</a>
+        <!-- Careers link active nahi kiya taake user click karke aaye, par aap chahin to add kar sakte hain -->
+      </nav>
+      <div class="header-right">
+        <a href="#" class="search-btn"><i class="fas fa-search"></i> Search</a>
+      </div>
+    </header>
+
+    <!-- =========================== -->
+    <!--  CAREERS CONTENT            -->
+    <!-- =========================== -->
+
+    <!-- Hero Banner -->
+    <section class="careers-hero">
+      <div class="hero-content">
+        <h1>Join Our Vision</h1>
+        <p>
+          Build the future of luxury real estate with a team that values
+          innovation and excellence.
+        </p>
+      </div>
+    </section>
+
+    <!-- Why Join Us -->
+    <section class="values-section">
+      <h2 class="section-title">Why Work With Us?</h2>
+      <div class="values-grid">
+        <div class="value-box">
+          <i class="fa-solid fa-users-line"></i>
+          <h3>Great Culture</h3>
+          <p>
+            We foster a collaborative and inclusive environment where every
+            voice is heard.
+          </p>
+        </div>
+        <div class="value-box">
+          <i class="fa-solid fa-arrow-trend-up"></i>
+          <h3>Growth Opportunity</h3>
+          <p>
+            Continuous learning and clear career paths to help you reach your
+            potential.
+          </p>
+        </div>
+        <div class="value-box">
+          <i class="fa-solid fa-heart"></i>
+          <h3>Work-Life Balance</h3>
+          <p>
+            Flexible working hours and benefits that support your personal
+            well-being.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Positions List -->
+    <section class="jobs-section">
+      <h2 class="section-title">Open Positions</h2>
+
+      <!-- Job 1 -->
+      <div class="job-card">
+        <div class="job-info">
+          <h3>Senior Real Estate Agent</h3>
+          <div class="job-meta">
+            <span><i class="fas fa-map-marker-alt"></i> New York, NY</span>
+            <span><i class="fas fa-clock"></i> Full Time</span>
+          </div>
+        </div>
+        <a href="#" class="apply-btn">Apply Now</a>
+      </div>
+
+      <!-- Job 2 -->
+      <div class="job-card">
+        <div class="job-info">
+          <h3>Interior Design Consultant</h3>
+          <div class="job-meta">
+            <span><i class="fas fa-map-marker-alt"></i> Los Angeles, CA</span>
+            <span><i class="fas fa-clock"></i> Full Time</span>
+          </div>
+        </div>
+        <a href="#" class="apply-btn">Apply Now</a>
+      </div>
+
+      <!-- Job 3 -->
+      <div class="job-card">
+        <div class="job-info">
+          <h3>Marketing Specialist</h3>
+          <div class="job-meta">
+            <span><i class="fas fa-map-marker-alt"></i> Remote</span>
+            <span><i class="fas fa-clock"></i> Part Time</span>
+          </div>
+        </div>
+        <a href="#" class="apply-btn">Apply Now</a>
+      </div>
+
+      <!-- Job 4 -->
+      <div class="job-card">
+        <div class="job-info">
+          <h3>Client Relations Manager</h3>
+          <div class="job-meta">
+            <span><i class="fas fa-map-marker-alt"></i> Chicago, IL</span>
+            <span><i class="fas fa-clock"></i> Full Time</span>
+          </div>
+        </div>
+        <a href="#" class="apply-btn">Apply Now</a>
+      </div>
+    </section>
+
+    <!-- =========================== -->
+    <!--  FOOTER (Same as before)    -->
+    <!-- =========================== -->
+    <footer class="dwello-footer-container">
+      <div class="dwello-footer-wrapper">
+        <div class="dwello-footer-brand">
+          <h2 class="dwello-footer-logo">
+            <i class="fa-solid fa-layer-group"></i> Dwello
+          </h2>
+          <p class="dwello-footer-tagline">
+            Bringing you closer to<br />your dream home, one<br />click at a
+            time.
+          </p>
+        </div>
+        <div class="dwello-footer-links">
+          <div class="dwello-footer-column">
+            <h3>About</h3>
+            <ul>
+              <li><a href="our-story.html">Our Story</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="our team.html">Our Team</a></li>
+              <li><a href="resources.html">Resources</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Support</h3>
+            <ul>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="help center.html">Help Center</a></li>
+              <li><a href="terms of service.html">Terms of Service</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Find Us</h3>
+            <ul>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="locations.html">Locations</a></li>
+              <li><a href="newsletter.html">Newsletter</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Our Social</h3>
+            <ul class="dwello-footer-social">
+              <li>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-x-twitter"></i> Twitter (x)</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

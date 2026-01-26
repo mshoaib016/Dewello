@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ - Dewello</title>
+
+    <!-- Header/Footer CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* --- VARIABLES --- */
+      :root {
+        --brand: #2d1a12;
+        --dark: #1b1d21;
+        --text: #64748b;
+        --bg: #fdf6ef;
+        --white: #ffffff;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      body {
+        background-color: var(--bg);
+        font-family: "Poppins", sans-serif;
+        color: var(--text);
+        margin: 0;
+      }
+
+      /* --- HERO SECTION --- */
+      .faq-hero {
+        height: 40vh;
+        background:
+          linear-gradient(rgba(27, 29, 33, 0.7), rgba(27, 29, 33, 0.7)),
+          url("https://images.unsplash.com/photo-1554469384-e58fac16e23a?q=80&w=2069&auto=format&fit=crop");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        margin: 90px 5.6% 0 5.6%;
+        border-radius: 20px;
+      }
+
+      .faq-hero h1 {
+        font-family: "Poppins", sans-serif;
+        font-size: 3rem;
+        color: var(--white);
+        margin-bottom: 10px;
+      }
+
+      .faq-hero p {
+        color: #e2e8f0;
+        font-size: 1.1rem;
+      }
+
+      /* --- FAQ SECTION --- */
+      .faq-container {
+        max-width: 800px;
+        margin: 60px auto 100px auto;
+        padding: 0 20px;
+      }
+
+      .faq-item {
+        background: var(--white);
+        margin-bottom: 20px;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .faq-item:hover {
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+      }
+
+      /* Question (Clickable Area) */
+      .faq-question {
+        padding: 25px;
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: var(--dark);
+        transition: color 0.3s;
+      }
+
+      .faq-question:hover {
+        color: var(--brand);
+      }
+
+      .icon-toggle {
+        width: 30px;
+        height: 30px;
+        background: #fff0ed;
+        color: var(--brand);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s ease;
+      }
+
+      /* Active State (Jab open ho) */
+      .faq-item.active .icon-toggle {
+        transform: rotate(45deg); /* Plus becomes Cross */
+        background: var(--brand);
+        color: var(--white);
+      }
+
+      .faq-item.active .faq-question {
+        color: var(--brand);
+      }
+
+      /* Answer (Hidden by default) */
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        padding: 0 25px;
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      .faq-item.active .faq-answer {
+        padding-bottom: 25px; /* Open hone par padding */
+      }
+
+      /* Mobile */
+      @media (max-width: 768px) {
+        .faq-hero h1 {
+          font-size: 2.2rem;
+        }
+        .faq-question {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="menu-btn"><i class="fas fa-bars"></i></div>
+      <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: inherit"
+          >Dwello.</a
+        >
+      </div>
+      <nav class="nav">
+        <div class="close-btn"><i class="fas fa-times"></i></div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="agents.html">Agents</a>
+        <a href="services.html">Services</a>
+      </nav>
+      <div class="header-right">
+        <a href="#" class="search-btn"><i class="fas fa-search"></i> Search</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="faq-hero">
+      <div>
+        <h1>Frequently Asked Questions</h1>
+        <p>Everything you need to know about buying, selling, and renting.</p>
+      </div>
+    </section>
+
+    <!-- FAQ LIST -->
+    <section class="faq-container">
+      <!-- FAQ 1 -->
+      <div class="faq-item">
+        <button class="faq-question">
+          How do I schedule a property viewing?
+          <div class="icon-toggle"><i class="fas fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          <p>
+            You can schedule a viewing by clicking the "Book a Tour" button on
+            any property page, or by contacting our agents directly via the
+            Contact Us page.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="faq-item">
+        <button class="faq-question">
+          What fees are involved in buying a home?
+          <div class="icon-toggle"><i class="fas fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          <p>
+            Typical fees include the down payment, closing costs (2-5% of loan
+            amount), inspection fees, and appraisal fees. Our agents will
+            provide a detailed breakdown.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="faq-item">
+        <button class="faq-question">
+          Do you offer property management services?
+          <div class="icon-toggle"><i class="fas fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          <p>
+            Yes! We offer comprehensive property management for landlords,
+            including tenant screening, maintenance, and rent collection.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="faq-item">
+        <button class="faq-question">
+          Can I sell my property through Dwello?
+          <div class="icon-toggle"><i class="fas fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          <p>
+            Absolutely. We use premium marketing strategies to list your
+            property and connect you with qualified buyers quickly.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 5 -->
+      <div class="faq-item">
+        <button class="faq-question">
+          Is there a consultation fee?
+          <div class="icon-toggle"><i class="fas fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          <p>
+            No, our initial consultation is completely free. We discuss your
+            needs and goals before moving forward with any agreements.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="dwello-footer-container">
+      <div class="dwello-footer-wrapper">
+        <div class="dwello-footer-brand">
+          <h2 class="dwello-footer-logo">
+            <i class="fa-solid fa-layer-group"></i> Dwello
+          </h2>
+          <p class="dwello-footer-tagline">
+            Bringing you closer to<br />your dream home, one<br />click at a
+            time.
+          </p>
+        </div>
+        <div class="dwello-footer-links">
+          <div class="dwello-footer-column">
+            <h3>About</h3>
+            <ul>
+              <li><a href="our-story.html">Our Story</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="our team.html">Our Team</a></li>
+              <li><a href="resources.html">Resources</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Support</h3>
+            <ul>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="help center.html">Help Center</a></li>
+              <li><a href="terms of service.html">Terms of Service</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Find Us</h3>
+            <ul>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="locations.html">Locations</a></li>
+              <li><a href="newsletter.html">Newsletter</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Our Social</h3>
+            <ul class="dwello-footer-social">
+              <li>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-x-twitter"></i> Twitter (x)</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR ACCORDION -->
+    <script>
+      const faqs = document.querySelectorAll(".faq-item");
+
+      faqs.forEach((faq) => {
+        faq.querySelector(".faq-question").addEventListener("click", () => {
+          // Close others
+          faqs.forEach((item) => {
+            if (item !== faq) {
+              item.classList.remove("active");
+              item.querySelector(".faq-answer").style.maxHeight = null;
+            }
+          });
+
+          // Toggle current
+          faq.classList.toggle("active");
+          const answer = faq.querySelector(".faq-answer");
+          if (faq.classList.contains("active")) {
+            answer.style.maxHeight = answer.scrollHeight + "px";
+          } else {
+            answer.style.maxHeight = null;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

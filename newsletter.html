@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Newsletter - Dewello</title>
+
+    <!-- Header/Footer CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* --- VARIABLES --- */
+      :root {
+        --brand: #2d1a12;
+        --accent: #2d1a12;
+        --white: #ffffff;
+        --bg-dark: #fdf6ef;
+      }
+
+      body {
+        font-family: poppins, sans-serif;
+        margin: 0;
+        background-color: #f8fafc;
+      }
+
+      /* --- NEWSLETTER HERO SECTION --- */
+      .newsletter-section {
+        min-height: 85vh; /* Full Height */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fdf6ef;
+        padding: 160px 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Background Decoration (Abstract Circles) */
+      .newsletter-section::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 90, 60, 0.1);
+        border-radius: 50%;
+        filter: blur(80px);
+      }
+
+      .newsletter-section::after {
+        content: "";
+        position: absolute;
+        bottom: -100px;
+        left: -100px;
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+        filter: blur(60px);
+      }
+
+      /* --- MAIN CARD --- */
+      .newsletter-card {
+        background: var(--white);
+        width: 100%;
+        max-width: 600px;
+        padding: 60px 40px;
+        border-radius: 24px;
+        text-align: center;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        position: relative;
+        z-index: 10;
+      }
+
+      .icon-badge {
+        width: 80px;
+        height: 80px;
+        background: #fff0ed;
+        color: var(--accent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        margin: 0 auto 30px auto;
+      }
+
+      .newsletter-card h1 {
+        font-family: poppins, sans-serif;
+        font-size: 2.5rem;
+        color: var(--brand);
+        margin: 0 0 15px 0;
+      }
+
+      .newsletter-card p {
+        color: #64748b;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 40px;
+      }
+
+      /* --- FORM --- */
+      .newsletter-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .input-group {
+        position: relative;
+        text-align: left;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 18px 20px 18px 50px;
+        background: #f1f5f9;
+        border: 2px solid transparent;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-family: poppins, sans-serif;
+        outline: none;
+        box-sizing: border-box;
+        transition: 0.3s;
+      }
+
+      .form-input:focus {
+        background: var(--white);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px rgba(255, 90, 60, 0.1);
+      }
+
+      .input-icon {
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+        font-size: 1.1rem;
+      }
+
+      .subscribe-btn {
+        background: var(--brand);
+        color: var(--white);
+        padding: 18px;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .subscribe-btn:hover {
+        background: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .spam-note {
+        margin-top: 20px;
+        font-size: 0.85rem;
+        color: #94a3b8;
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        .newsletter-card {
+          padding: 40px 20px;
+        }
+        .newsletter-card h1 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="menu-btn"><i class="fas fa-bars"></i></div>
+      <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: inherit"
+          >Dwello.</a
+        >
+      </div>
+      <nav class="nav">
+        <div class="close-btn"><i class="fas fa-times"></i></div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="agents.html">Agents</a>
+        <a href="services.html">Services</a>
+      </nav>
+      <div class="header-right">
+        <a href="#" class="search-btn"><i class="fas fa-search"></i> Search</a>
+      </div>
+    </header>
+
+    <!-- NEWSLETTER CENTERED SECTION -->
+    <section class="newsletter-section">
+      <div class="newsletter-card">
+        <div class="icon-badge">
+          <i class="fas fa-envelope-open-text"></i>
+        </div>
+
+        <h1>Subscribe & Save</h1>
+        <p>
+          Join our exclusive list to get the latest real estate market updates,
+          luxury listing alerts, and expert investment tips directly in your
+          inbox.
+        </p>
+
+        <form class="newsletter-form" action="#">
+          <div class="input-group">
+            <i class="fas fa-user input-icon"></i>
+            <input
+              type="text"
+              class="form-input"
+              placeholder="Your First Name"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <i class="fas fa-envelope input-icon"></i>
+            <input
+              type="email"
+              class="form-input"
+              placeholder="Your Email Address"
+              required
+            />
+          </div>
+          <button type="submit" class="subscribe-btn">Join Newsletter</button>
+        </form>
+
+        <p class="spam-note">
+          <i class="fas fa-shield-alt"></i> We respect your privacy. No spam
+          ever.
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="dwello-footer-container">
+      <div class="dwello-footer-wrapper">
+        <div class="dwello-footer-brand">
+          <h2 class="dwello-footer-logo">
+            <i class="fa-solid fa-layer-group"></i> Dwello
+          </h2>
+          <p class="dwello-footer-tagline">
+            Bringing you closer to<br />your dream home, one<br />click at a
+            time.
+          </p>
+        </div>
+        <div class="dwello-footer-links">
+          <div class="dwello-footer-column">
+            <h3>About</h3>
+            <ul>
+              <li><a href="our-story.html">Our Story</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="our team.html">Our Team</a></li>
+              <li><a href="resources.html">Resources</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Support</h3>
+            <ul>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="help center.html">Help Center</a></li>
+              <li><a href="terms of service.html">Terms of Service</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Find Us</h3>
+            <ul>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="locations.html">Locations</a></li>
+              <li><a href="newsletter.html">Newsletter</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Our Social</h3>
+            <ul class="dwello-footer-social">
+              <li>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-x-twitter"></i> Twitter (x)</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Locations - Dewello</title>
+
+    <!-- Header/Footer CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* --- VARIABLES --- */
+      :root {
+        --brand: #2d1a12;
+        --accent: #2d1a12;
+        --dark: #1b1d21;
+        --text: #64748b;
+        --bg: #fdf6ef;
+        --white: #ffffff;
+        --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      body {
+        background-color: var(--bg);
+        font-family: "Manrope", sans-serif;
+        color: var(--text);
+        margin: 0;
+      }
+
+      /* --- HERO SECTION --- */
+      .loc-hero {
+        height: 45vh;
+        background:
+          linear-gradient(rgba(27, 29, 33, 0.6), rgba(27, 29, 33, 0.6)),
+          url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        margin: 100px 5.6% 0 5.6%;
+        border-radius: 20px;
+      }
+
+      .loc-hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 3.5rem;
+        color: var(--white);
+        margin-bottom: 15px;
+      }
+
+      .loc-hero p {
+        color: #e2e8f0;
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* --- LOCATIONS GRID --- */
+      .locations-container {
+        padding: 80px 10%;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .section-header h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        color: var(--dark);
+      }
+
+      .locations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+      }
+
+      /* Location Card */
+      .loc-card {
+        background: linear-gradient(to bottom, #daccc1, #fad2a6);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        transition: transform 0.3s ease;
+      }
+
+      .loc-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .loc-img {
+        height: 200px;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      .loc-details {
+        padding: 30px;
+      }
+
+      .loc-details h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        color: var(--dark);
+        margin: 0 0 15px 0;
+      }
+
+      .loc-info {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 15px;
+        font-size: 0.95rem;
+        color: var(--text);
+      }
+
+      .loc-info i {
+        color: var(--accent);
+        margin-right: 15px;
+        margin-top: 5px; /* Icon ko text ke sath align karne ke liye */
+      }
+
+      .direction-btn {
+        display: inline-block;
+        margin-top: 10px;
+        color: var(--brand);
+        text-decoration: none;
+        font-weight: 700;
+        border-bottom: 2px solid rgba(45, 26, 18, 0.2);
+        padding-bottom: 2px;
+        transition: 0.3s;
+      }
+
+      .direction-btn:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      /* --- MAP SECTION --- */
+      .map-section {
+        padding: 0 5% 80px 5%;
+      }
+
+      .map-frame {
+        width: 100%;
+        height: 450px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .loc-hero h1 {
+          font-size: 2.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="menu-btn"><i class="fas fa-bars"></i></div>
+      <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: inherit"
+          >Dwello.</a
+        >
+      </div>
+      <nav class="nav">
+        <div class="close-btn"><i class="fas fa-times"></i></div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="agents.html">Agents</a>
+        <a href="services.html">Services</a>
+      </nav>
+      <div class="header-right">
+        <a href="#" class="search-btn"><i class="fas fa-search"></i> Search</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="loc-hero">
+      <div>
+        <h1>Visit Our Offices</h1>
+        <p>Find a Dwello office near you and speak to our experts in person.</p>
+      </div>
+    </section>
+
+    <!-- LOCATIONS LIST -->
+    <section class="locations-container">
+      <div class="section-header">
+        <h2>Our Presence</h2>
+      </div>
+
+      <div class="locations-grid">
+        <!-- Location 1: New York -->
+        <div class="loc-card">
+          <img
+            src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="New York"
+            class="loc-img"
+          />
+          <div class="loc-details">
+            <h3>New York HQ</h3>
+            <div class="loc-info">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>88 Madison Ave, Floor 12<br />New York, NY 10016</span>
+            </div>
+            <div class="loc-info">
+              <i class="fas fa-phone-alt"></i>
+              <span>+1 (212) 555-0199</span>
+            </div>
+            <div class="loc-info">
+              <i class="fas fa-envelope"></i>
+              <span>nyc@dwello.com</span>
+            </div>
+            <a
+              href="https://maps.google.com"
+              target="_blank"
+              class="direction-btn"
+              >Get Directions <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+
+        <!-- Location 2: Los Angeles -->
+        <div class="loc-card">
+          <img
+            src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1994&auto=format&fit=crop"
+            alt="Los Angeles"
+            class="loc-img"
+          />
+          <div class="loc-details">
+            <h3>Los Angeles</h3>
+            <div class="loc-info">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>450 Beverly Blvd<br />Los Angeles, CA 90210</span>
+            </div>
+            <div class="loc-info">
+              <i class="fas fa-phone-alt"></i>
+              <span>+1 (310) 555-0123</span>
+            </div>
+            <div class="loc-info">
+              <i class="fas fa-envelope"></i>
+              <span>la@dwello.com</span>
+            </div>
+            <a
+              href="https://maps.google.com"
+              target="_blank"
+              class="direction-btn"
+              >Get Directions <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+
+        <!-- Location 3: Chicago -->
+        <div class="loc-card">
+          <img
+            src="https://images.unsplash.com/photo-1494522855154-9297ac14b55f?q=80&w=2070&auto=format&fit=crop"
+            alt="Chicago"
+            class="loc-img"
+          />
+          <div class="loc-details">
+            <h3>Chicago</h3>
+            <div class="loc-info">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>200 N Michigan Ave<br />Chicago, IL 60601</span>
+            </div>
+            <div class="loc-info">
+              <i class="fas fa-phone-alt"></i>
+              <span>+1 (312) 555-0888</span>
+            </div>
+            <div class="loc-info">
+              <i class="fas fa-envelope"></i>
+              <span>chicago@dwello.com</span>
+            </div>
+            <a
+              href="https://maps.google.com"
+              target="_blank"
+              class="direction-btn"
+              >Get Directions <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIG MAP SECTION -->
+    <section class="map-section">
+      <div class="map-frame">
+        <!-- Google Maps Embed (Generic Location) -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1841334465496!2d-73.98773168459468!3d40.75797457932688!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1626359562703!5m2!1sen!2sus"
+          allowfullscreen=""
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="dwello-footer-container">
+      <div class="dwello-footer-wrapper">
+        <div class="dwello-footer-brand">
+          <h2 class="dwello-footer-logo">
+            <i class="fa-solid fa-layer-group"></i> Dwello
+          </h2>
+          <p class="dwello-footer-tagline">
+            Bringing you closer to<br />your dream home, one<br />click at a
+            time.
+          </p>
+        </div>
+        <div class="dwello-footer-links">
+          <div class="dwello-footer-column">
+            <h3>About</h3>
+            <ul>
+              <li><a href="our-story.html">Our Story</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="our team.html">Our Team</a></li>
+              <li><a href="resources.html">Resources</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Support</h3>
+            <ul>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="help center.html">Help Center</a></li>
+              <li><a href="terms of service.html">Terms of Service</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Find Us</h3>
+            <ul>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="locations.html">Locations</a></li>
+              <li><a href="newsletter.html">Newsletter</a></li>
+            </ul>
+          </div>
+          <div class="dwello-footer-column">
+            <h3>Our Social</h3>
+            <ul class="dwello-footer-social">
+              <li>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-facebook-f"></i> Facebook</a>
+              </li>
+              <li>
+                <a href="#"><i class="fab fa-x-twitter"></i> Twitter (x)</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

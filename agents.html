@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Our Agents - Dwello</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- External CSS Files -->
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- ======================================================= -->
+    <!--  LUXURY & MODERN CSS FOR "AGENTS" PAGE (COMBINED)       -->
+    <!-- ======================================================= -->
+    <style>
+      /* Section Background */
+      .dw-pro-agents-section {
+        padding: 80px 5%;
+        background-color: #fdf6ef;
+      }
+
+      /* Filter Bar (Visual Only) - Adds a Pro Touch */
+      .dw-pro-filter-bar {
+        max-width: 1200px;
+        margin: 0 auto 50px auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .dw-pro-results-count {
+        font-size: 1.1rem;
+        color: #7c6c64;
+        font-weight: 500;
+      }
+
+      /* Grid Layout */
+      .dw-pro-agents-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Agent Card Design */
+      .dw-pro-agent-card {
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .dw-pro-agent-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(45, 26, 18, 0.1);
+      }
+
+      /* Image Area */
+      .dw-pro-agent-img-box {
+        position: relative;
+        height: 320px;
+        overflow: hidden;
+      }
+
+      .dw-pro-agent-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        transition: transform 0.5s ease;
+      }
+
+      .dw-pro-agent-card:hover .dw-pro-agent-img-box img {
+        transform: scale(1.05); /* Slight zoom on hover */
+      }
+
+      /* Floating Badge (e.g., "Top Rated") */
+      .dw-pro-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #2d1a12;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Info Area */
+      .dw-pro-agent-content {
+        padding: 25px;
+        text-align: center;
+      }
+
+      .dw-pro-agent-name {
+        font-size: 1.4rem;
+        color: #2d1a12;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .dw-pro-agent-role {
+        color: #d4a373; /* Gold/Bronze Accent */
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Stats Row (Experience, Listings) */
+      .dw-pro-agent-stats {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        border-top: 1px solid #f0f0f0;
+        border-bottom: 1px solid #f0f0f0;
+        padding: 15px 0;
+        margin-bottom: 20px;
+      }
+
+      .dw-pro-stat-item h4 {
+        margin: 0;
+        font-size: 1.1rem;
+        color: #2d1a12;
+      }
+
+      .dw-pro-stat-item span {
+        font-size: 0.8rem;
+        color: #888;
+      }
+
+      /* Contact Button */
+      .dw-pro-contact-btn {
+        display: inline-block;
+        width: 100%;
+        padding: 12px;
+        background-color: #2d1a12;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 500;
+        transition: background 0.3s;
+      }
+
+      .dw-pro-contact-btn:hover {
+        background-color: #4a3b32;
+      }
+
+      /* --- CTA Section for Hiring --- */
+      .dw-pro-cta-section {
+        background: linear-gradient(to right, #2d1a12, #4a3b32);
+        padding: 60px 5%;
+        text-align: center;
+        margin-top: 80px;
+        border-radius: 24px;
+        color: #fff;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 80px;
+      }
+
+      .dw-pro-cta-section h2 {
+        font-size: 2.2rem;
+        margin-bottom: 15px;
+      }
+
+      .dw-pro-cta-section p {
+        opacity: 0.9;
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .dw-pro-cta-btn {
+        background-color: #fad2a6;
+        color: #2d1a12;
+        padding: 15px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: transform 0.2s;
+        display: inline-block;
+      }
+
+      .dw-pro-cta-btn:hover {
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Header Load -->
+    <div id="header-placeholder"></div>
+
+    <!-- Agents Grid Section -->
+    <section class="dw-pro-agents-section">
+      <div class="dw-pro-agents-grid">
+        <!-- Agent 1 -->
+        <div class="dw-pro-agent-card">
+          <div class="dw-pro-agent-img-box">
+            <span class="dw-pro-badge">Top Rated</span>
+            <img
+              src="https://i.pinimg.com/1200x/f8/aa/69/f8aa69c223544a5409092ef61a35f7ba.jpg"
+              alt="Agent"
+            />
+          </div>
+          <div class="dw-pro-agent-content">
+            <h3 class="dw-pro-agent-name">Robert Fox</h3>
+            <div class="dw-pro-agent-role">Senior Broker</div>
+            <div class="dw-pro-agent-stats">
+              <div class="dw-pro-stat-item">
+                <h4>8+</h4>
+                <span>Years Exp.</span>
+              </div>
+              <div class="dw-pro-stat-item">
+                <h4>42</h4>
+                <span>Sold</span>
+              </div>
+            </div>
+            <a href="contact.html" class="dw-pro-contact-btn">Contact Robert</a>
+          </div>
+        </div>
+
+        <!-- Agent 2 -->
+        <div class="dw-pro-agent-card">
+          <div class="dw-pro-agent-img-box">
+            <img
+              src="https://i.pinimg.com/1200x/2c/a7/64/2ca764d3372199a7e4b239f46f4e92ef.jpg"
+              alt="Agent"
+            />
+          </div>
+          <div class="dw-pro-agent-content">
+            <h3 class="dw-pro-agent-name">Kristin Watson</h3>
+            <div class="dw-pro-agent-role">Commercial Specialist</div>
+            <div class="dw-pro-agent-stats">
+              <div class="dw-pro-stat-item">
+                <h4>5+</h4>
+                <span>Years Exp.</span>
+              </div>
+              <div class="dw-pro-stat-item">
+                <h4>28</h4>
+                <span>Sold</span>
+              </div>
+            </div>
+            <a href="contact.html" class="dw-pro-contact-btn"
+              >Contact Kristin</a
+            >
+          </div>
+        </div>
+
+        <!-- Agent 3 -->
+        <div class="dw-pro-agent-card">
+          <div class="dw-pro-agent-img-box">
+            <span class="dw-pro-badge">Luxury Expert</span>
+            <img
+              src="https://i.pinimg.com/736x/7e/b1/63/7eb163ab871a974b6b2b2cd2de253bb6.jpg"
+              alt="Agent"
+            />
+          </div>
+          <div class="dw-pro-agent-content">
+            <h3 class="dw-pro-agent-name">Cody Fisher</h3>
+            <div class="dw-pro-agent-role">Luxury Estate Agent</div>
+            <div class="dw-pro-agent-stats">
+              <div class="dw-pro-stat-item">
+                <h4>12+</h4>
+                <span>Years Exp.</span>
+              </div>
+              <div class="dw-pro-stat-item">
+                <h4>150+</h4>
+                <span>Sold</span>
+              </div>
+            </div>
+            <a href="contact.html" class="dw-pro-contact-btn">Contact Cody</a>
+          </div>
+        </div>
+
+        <!-- Agent 4 -->
+        <div class="dw-pro-agent-card">
+          <div class="dw-pro-agent-img-box">
+            <img
+              src="https://images.pexels.com/photos/837358/pexels-photo-837358.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+              alt="Agent"
+            />
+          </div>
+          <div class="dw-pro-agent-content">
+            <h3 class="dw-pro-agent-name">Wade Warren</h3>
+            <div class="dw-pro-agent-role">Residential Expert</div>
+            <div class="dw-pro-agent-stats">
+              <div class="dw-pro-stat-item">
+                <h4>4+</h4>
+                <span>Years Exp.</span>
+              </div>
+              <div class="dw-pro-stat-item">
+                <h4>35</h4>
+                <span>Sold</span>
+              </div>
+            </div>
+            <a href="contact.html" class="dw-pro-contact-btn">Contact Wade</a>
+          </div>
+        </div>
+
+        <!-- NEW AGENT 5 -->
+        <div class="dw-pro-agent-card">
+          <div class="dw-pro-agent-img-box">
+            <span class="dw-pro-badge">Rising Star</span>
+            <img
+              src="https://i.pinimg.com/736x/0b/74/d1/0b74d1f11961be00ae629be49e650ff1.jpg"
+              alt="Agent"
+            />
+          </div>
+          <div class="dw-pro-agent-content">
+            <h3 class="dw-pro-agent-name">Esther Howard</h3>
+            <div class="dw-pro-agent-role">Property Consultant</div>
+            <div class="dw-pro-agent-stats">
+              <div class="dw-pro-stat-item">
+                <h4>3+</h4>
+                <span>Years Exp.</span>
+              </div>
+              <div class="dw-pro-stat-item">
+                <h4>20</h4>
+                <span>Sold</span>
+              </div>
+            </div>
+            <a href="contact.html" class="dw-pro-contact-btn">Contact Esther</a>
+          </div>
+        </div>
+
+        <!-- NEW AGENT 6 -->
+        <div class="dw-pro-agent-card">
+          <div class="dw-pro-agent-img-box">
+            <img
+              src="https://i.pinimg.com/736x/0a/39/0d/0a390da40bd2c254676859300ca317a7.jpg"
+              alt="Agent"
+            />
+          </div>
+          <div class="dw-pro-agent-content">
+            <h3 class="dw-pro-agent-name">Cameron Williamson</h3>
+            <div class="dw-pro-agent-role">Senior Realtor</div>
+            <div class="dw-pro-agent-stats">
+              <div class="dw-pro-stat-item">
+                <h4>6+</h4>
+                <span>Years Exp.</span>
+              </div>
+              <div class="dw-pro-stat-item">
+                <h4>55</h4>
+                <span>Sold</span>
+              </div>
+            </div>
+            <a href="contact.html" class="dw-pro-contact-btn"
+              >Contact Cameron</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Join Team CTA -->
+      <div class="dw-pro-cta-section">
+        <h2>Are You a Real Estate Agent?</h2>
+        <p>
+          Join the Dwello team and take your career to the next level with our
+          world-class support and technology.
+        </p>
+        <a href="careers.html" class="dw-pro-cta-btn">Join Our Team</a>
+      </div>
+    </section>
+
+    <!-- Footer Load -->
+    <div id="footer-placeholder"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
