@@ -33,3 +33,14 @@ This project focuses on clean UI, structured layout, and user-friendly navigatio
 
 ## Project Structure
 
+---
+
+## Author
+
+Muhammad Shoaib  
+
+Shopify Developer  
+Web Developer  
+Digital Marketing Specialist  
+
+---
